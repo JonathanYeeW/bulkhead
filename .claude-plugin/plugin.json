@@ -1,0 +1,8 @@
+{
+  "name": "bulkhead",
+  "version": "0.1.0",
+  "description": "Bulkhead Signal's dark colors for Claude's desktop app",
+  "author": { "name": "Jonathan Yee" },
+  "license": "MIT",
+  "hooks": "./claude/hooks/hooks.json"
+}

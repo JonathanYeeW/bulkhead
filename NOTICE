@@ -1,0 +1,11 @@
+Bulkhead
+Copyright (c) 2026 Jonathan Yee
+
+The palette is from Blueprint, https://github.com/palantir/blueprint,
+Copyright Palantir Technologies, Inc., licensed under the Apache License,
+Version 2.0: https://www.apache.org/licenses/LICENSE-2.0. The colors are
+assigned to new roles here.
+
+claude/hooks/make-colors.js and claude/hooks/make-colors.d.ts are Anthropic's,
+copied unchanged from Claude Code's plugin-authoring skill. Bulkhead's MIT
+license doesn't cover them.

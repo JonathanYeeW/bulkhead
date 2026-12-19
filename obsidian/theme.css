@@ -1,0 +1,125 @@
+/*
+ * Bulkhead for Obsidian, dark mode only. Light mode stays Obsidian's own.
+ *
+ * This is a template. install-obsidian.sh fills each {{...}} from
+ * a file in themes/, so no color is written here:
+ *   {{sideBar.foreground}}       a key under "colors"
+ *   {{token:Strings}}            the foreground of the code rule with that name
+ *   {{focusBorder|rgb}}          the same color as "r, g, b"; |h, |s and |l give HSL parts
+ */
+.theme-dark {
+  /* Gray ramp. Plugins and the parts of Obsidian not named below use it. */
+  --color-base-00: {{editor.background}};
+  --color-base-05: {{editor.background}};
+  --color-base-10: {{editorWidget.background}};
+  --color-base-20: {{editorWidget.background}};
+  --color-base-25: {{editorWidget.background}};
+  --color-base-30: {{list.activeSelectionBackground}};
+  --color-base-35: {{widget.border}};
+  --color-base-40: {{editorIndentGuide.activeBackground1}};
+  --color-base-50: {{disabledForeground}};
+  --color-base-60: {{tab.inactiveForeground}};
+  --color-base-70: {{sideBar.foreground}};
+  --color-base-100: {{editor.foreground}};
+
+  /* Colors that carry meaning: callouts, tags, canvas, graph, status. */
+  --color-red: {{errorForeground}};
+  --color-orange: {{list.warningForeground}};
+  --color-yellow: {{terminal.ansiBrightYellow}};
+  --color-green: {{terminal.ansiBrightGreen}};
+  --color-cyan: {{terminal.ansiBrightCyan}};
+  --color-blue: {{focusBorder}};
+  --color-purple: {{editorBracketHighlight.foreground2}};
+  --color-pink: {{terminal.ansiBrightMagenta}};
+  --color-red-rgb: {{errorForeground|rgb}};
+  --color-orange-rgb: {{list.warningForeground|rgb}};
+  --color-yellow-rgb: {{terminal.ansiBrightYellow|rgb}};
+  --color-green-rgb: {{terminal.ansiBrightGreen|rgb}};
+  --color-cyan-rgb: {{terminal.ansiBrightCyan|rgb}};
+  --color-blue-rgb: {{focusBorder|rgb}};
+  --color-purple-rgb: {{editorBracketHighlight.foreground2|rgb}};
+  --color-pink-rgb: {{terminal.ansiBrightMagenta|rgb}};
+
+  /* Accent */
+  --accent-h: {{focusBorder|h}};
+  --accent-s: {{focusBorder|s}};
+  --accent-l: {{focusBorder|l}};
+  --interactive-accent: {{button.background}};
+  --interactive-accent-hover: {{button.hoverBackground}};
+  --text-on-accent: {{button.foreground}};
+  --text-accent: {{textLink.foreground}};
+  --text-accent-hover: {{textLink.activeForeground}};
+
+  /* One surface, split by hairlines. Only what floats is a step lighter. */
+  --background-primary: {{editor.background}};
+  --background-primary-alt: {{editorWidget.background}};
+  --background-secondary: {{sideBar.background}};
+  --background-secondary-alt: {{sideBar.background}};
+  --titlebar-background: {{titleBar.activeBackground}};
+  --titlebar-background-focused: {{titleBar.activeBackground}};
+  --ribbon-background: {{activityBar.background}};
+  --status-bar-background: {{statusBar.background}};
+  --menu-background: {{menu.background}};
+  --prompt-background: {{quickInput.background}};
+  --suggestion-background: {{editorSuggestWidget.background}};
+  --background-modifier-message: {{notifications.background}};
+  --background-modifier-form-field: {{input.background}};
+  --background-modifier-border: {{widget.border}};
+  --background-modifier-border-hover: {{editorIndentGuide.activeBackground1}};
+  --background-modifier-border-focus: {{focusBorder}};
+  --background-modifier-hover: {{list.activeSelectionBackground}};
+  --modal-border-color: {{widget.border}};
+  --menu-border-color: {{menu.border}};
+  --prompt-border-color: {{widget.border}};
+  --tab-divider-color: {{tab.border}};
+  --interactive-normal: {{button.secondaryBackground}};
+  --interactive-hover: {{button.secondaryHoverBackground}};
+
+  /* Text */
+  --text-normal: {{editor.foreground}};
+  --text-muted: {{sideBar.foreground}};
+  --text-faint: {{tab.inactiveForeground}};
+  --text-selection: {{editor.selectionBackground}};
+  --text-highlight-bg: {{editor.findMatchBackground}};
+  --input-placeholder-color: {{input.placeholderForeground}};
+  --caret-color: {{editorCursor.foreground}};
+  --notice-color: {{notifications.foreground}};
+  --tooltip-color: {{notifications.foreground}};
+
+  /* Files and tabs */
+  --nav-item-background-hover: {{list.hoverBackground}};
+  --nav-item-background-active: {{list.activeSelectionBackground}};
+  --nav-item-color-hover: {{list.hoverForeground}};
+  --nav-item-color-active: {{list.activeSelectionForeground}};
+  --tab-text-color-focused-active-current: {{tab.activeForeground}};
+  --indentation-guide-color: {{tree.indentGuidesStroke}};
+  --indentation-guide-color-active: {{editorIndentGuide.activeBackground1}};
+
+  /* Markdown */
+  --inline-title-color: {{token:Markdown headings}};
+  --h1-color: {{token:Markdown headings}};
+  --h2-color: {{token:Markdown headings}};
+  --h3-color: {{token:Markdown headings}};
+  --h4-color: {{token:Markdown headings}};
+  --h5-color: {{token:Markdown headings}};
+  --h6-color: {{token:Markdown headings}};
+  --bold-color: {{token:Markdown bold}};
+  --blockquote-color: {{token:Markdown quote}};
+  --blockquote-border-color: {{textBlockQuote.border}};
+  --list-marker-color: {{token:Markdown list markers}};
+  --hr-color: {{textSeparator.foreground}};
+
+  /* Code */
+  --code-background: {{textCodeBlock.background}};
+  --code-normal: {{token:Plain source}};
+  --code-comment: {{token:Comments}};
+  --code-punctuation: {{token:Punctuation and operators}};
+  --code-operator: {{token:Punctuation and operators}};
+  --code-keyword: {{token:Keywords}};
+  --code-important: {{token:Keywords}};
+  --code-function: {{token:Functions}};
+  --code-property: {{token:JSON and YAML keys}};
+  --code-string: {{token:Strings}};
+  --code-value: {{token:Numbers and constants}};
+  --code-tag: {{token:JSX and HTML tags}};
+}

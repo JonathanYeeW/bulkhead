@@ -1,0 +1,12 @@
+{
+  "name": "bulkhead",
+  "description": "Bulkhead themes for Claude's desktop app",
+  "owner": { "name": "Jonathan Yee" },
+  "plugins": [
+    {
+      "name": "bulkhead",
+      "source": "./",
+      "description": "Bulkhead Signal's dark colors for Claude's desktop app"
+    }
+  ]
+}
