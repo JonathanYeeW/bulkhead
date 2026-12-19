@@ -1,0 +1,28 @@
+{
+  "name": "bulkhead",
+  "displayName": "Bulkhead",
+  "description": "Quiet dark themes with hairline borders and sparse, meaningful color. Palette from Blueprint's open-source colors.",
+  "version": "0.1.0",
+  "publisher": "jonathanyee",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JonathanYeeW/bulkhead.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Bulkhead Signal",
+        "uiTheme": "vs-dark",
+        "path": "./themes/bulkhead-signal-color-theme.json"
+      }
+    ]
+  }
+}
