@@ -10,6 +10,10 @@ set -euo pipefail
 
 source "$(dirname "$0")/lib/theme.sh"
 pick_theme "$@"
+case "${#rest[@]} ${rest[0]:-}" in
+  "0 "|"1 --print") ;;
+  *) echo "Usage: $0 [--theme <name>] [--print]" >&2; exit 1 ;;
+esac
 
 # Slack's four-color format: system navigation, selected items, presence,
 # notifications.

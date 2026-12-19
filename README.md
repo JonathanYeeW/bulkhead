@@ -36,7 +36,7 @@ Run **Developer: Reload Window**, then pick **Bulkhead Signal** in the color the
 The script builds a `.vsix` from the repository and installs it with `code --install-extension`. Don't link the folder into `~/.vscode/extensions` instead. VS Code only keeps extensions it installed itself, and marks a hand-placed one as removed on the next launch.
 
 - **Turn it off:** pick another theme in the same list.
-- **Remove it:** `code --uninstall-extension jonathanyee.bulkhead`.
+- **Remove it:** uninstall **Bulkhead** in the Extensions view.
 
 ## Terminal
 
@@ -53,7 +53,7 @@ It starts from a copy of your current default profile, so your font and window s
 
 ## Claude
 
-This gives Claude's desktop app the same colors in dark mode. Light mode stays Claude's own. It doesn't need the clone:
+This gives Claude's desktop app the same colors in dark mode. Light mode stays Claude's own. It doesn't need the clone, but it does need Claude Code's `claude` command:
 
 ```bash
 claude plugin marketplace add JonathanYeeW/bulkhead
@@ -62,7 +62,7 @@ claude plugin install bulkhead@bulkhead
 
 Sessions you start after that have it.
 
-To change the colors yourself, add the marketplace from your clone instead, with `claude plugin marketplace add .` in its folder. Claude then reads the colors from that folder, so keep it where it is.
+To change the colors yourself, add the marketplace from your clone instead, with `claude plugin marketplace add ./` in its folder. Claude then reads the colors from that folder, so keep it where it is.
 
 - **Turn it off:** `claude plugin disable bulkhead@bulkhead`, and `enable` to turn it back on. Either one counts from the next session you start.
 - **Remove it:** `claude plugin uninstall bulkhead@bulkhead`, then `claude plugin marketplace remove bulkhead`.

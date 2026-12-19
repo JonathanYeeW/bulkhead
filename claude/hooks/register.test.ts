@@ -78,7 +78,7 @@ test("light mode is Claude's own, and no mode is forced", async ($, on) => {
   expect(seen.themes[0]?.overrideColorScheme).toBeUndefined()
 })
 
-test('the app will paint it', () => {
+test('the app will paint the colors above', () => {
   const { problems } = claudeColors(themeFile())
 
   expect(problems.filter(line => line.startsWith("Desktop won't paint"))).toEqual([])

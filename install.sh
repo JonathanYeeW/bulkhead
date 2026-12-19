@@ -11,6 +11,11 @@
 # Then run "Developer: Reload Window" in VS Code.
 set -euo pipefail
 
+case "$# ${1:-}" in
+  "0 "|"2 --build") ;;
+  *) echo "Usage: $0 [--build <folder>]" >&2; exit 1 ;;
+esac
+
 repo="$(cd "$(dirname "$0")" && pwd)"
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT

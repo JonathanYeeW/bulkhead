@@ -15,7 +15,11 @@ build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
 
 out="$build/$profile_name.terminal"
-[[ "${rest[0]:-}" == "--build" ]] && out="${rest[1]}"
+case "${#rest[@]} ${rest[0]:-}" in
+  "0 ") ;;
+  "2 --build") out="${rest[1]}" ;;
+  *) echo "Usage: $0 [--theme <name>] [--build <file>]" >&2; exit 1 ;;
+esac
 
 osascript -l JavaScript - "$theme_file" "$out" "$profile_name" >/dev/null <<'EOF'
 ObjC.import("Foundation");
@@ -51,8 +55,10 @@ function run(argv) {
   }
 
   const prefs = $.NSUserDefaults.alloc.init.persistentDomainForName("com.apple.Terminal");
-  const current = prefs.isNil() ? null : prefs.objectForKey("Window Settings").objectForKey(prefs.objectForKey("Default Window Settings"));
-  const profile = current === null || current.isNil() ? $.NSMutableDictionary.dictionary : $.NSMutableDictionary.dictionaryWithDictionary(current);
+  // A Mac where Terminal's settings were never changed may have no stored profiles.
+  const stored = prefs.isNil() ? null : prefs.objectForKey("Window Settings");
+  const current = !stored || stored.isNil() ? null : stored.objectForKey(prefs.objectForKey("Default Window Settings"));
+  const profile = !current || current.isNil() ? $.NSMutableDictionary.dictionary : $.NSMutableDictionary.dictionaryWithDictionary(current);
 
   for (const [key, [r, g, b, a]] of Object.entries(roles)) {
     const color = $.NSColor.colorWithSRGBRedGreenBlueAlpha(r, g, b, a);
