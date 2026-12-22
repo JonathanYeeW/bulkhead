@@ -304,7 +304,7 @@
     },
     {
       "name": "Comments",
-      "scope": ["comment", "punctuation.definition.comment", "comment.block.documentation"],
+      "scope": ["comment", "punctuation.definition.comment", "comment.block.documentation", "comment source.embedded"],
       "settings": { "foreground": "#6766B3", "fontStyle": "italic" }
     },
     {
