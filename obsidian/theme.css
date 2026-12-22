@@ -11,16 +11,16 @@
   /* Gray ramp. Plugins and the parts of Obsidian not named below use it. */
   --color-base-00: {{editor.background}};
   --color-base-05: {{editor.background}};
-  --color-base-10: {{editorWidget.background}};
-  --color-base-20: {{editorWidget.background}};
-  --color-base-25: {{editorWidget.background}};
+  --color-base-10: {{textCodeBlock.background}};
+  --color-base-20: {{textCodeBlock.background}};
+  --color-base-25: {{textCodeBlock.background}};
   --color-base-30: {{list.activeSelectionBackground}};
   --color-base-35: {{widget.border}};
   --color-base-40: {{editorIndentGuide.activeBackground1}};
   --color-base-50: {{disabledForeground}};
   --color-base-60: {{tab.inactiveForeground}};
   --color-base-70: {{sideBar.foreground}};
-  --color-base-100: {{editor.foreground}};
+  --color-base-100: {{foreground}};
 
   /* Colors that carry meaning: callouts, tags, canvas, graph, status. */
   --color-red: {{errorForeground}};
@@ -52,11 +52,12 @@
 
   /* One surface, split by hairlines. Only what floats is a step lighter. */
   --background-primary: {{editor.background}};
-  --background-primary-alt: {{editorWidget.background}};
+  --background-primary-alt: {{textCodeBlock.background}};
   --background-secondary: {{sideBar.background}};
   --background-secondary-alt: {{sideBar.background}};
   --titlebar-background: {{titleBar.activeBackground}};
   --titlebar-background-focused: {{titleBar.activeBackground}};
+  --tab-container-background: {{editorGroupHeader.tabsBackground}};
   --ribbon-background: {{activityBar.background}};
   --status-bar-background: {{statusBar.background}};
   --menu-background: {{menu.background}};
@@ -76,7 +77,7 @@
   --interactive-hover: {{button.secondaryHoverBackground}};
 
   /* Text */
-  --text-normal: {{editor.foreground}};
+  --text-normal: {{foreground}};
   --text-muted: {{sideBar.foreground}};
   --text-faint: {{tab.inactiveForeground}};
   --text-selection: {{editor.selectionBackground}};

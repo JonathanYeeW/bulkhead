@@ -8,8 +8,8 @@ const START = { cwd: '/', surface: 'desktop', isInteractive: true } as const
 
 const COLORS: Record<string, string> = {
   'editor.background': '#1C2127',
-  'editorWidget.background': '#252A31',
-  'editor.foreground': '#C5CBD3',
+  'textCodeBlock.background': '#252A31',
+  foreground: '#C5CBD3',
   'sideBar.foreground': '#ABB3BF',
   descriptionForeground: '#8F99A8',
   focusBorder: '#4C90F0',
@@ -24,8 +24,26 @@ const COLORS: Record<string, string> = {
   'gitDecoration.conflictingResourceForeground': '#FBB360',
 }
 
+const UMBRA: Record<string, string> = {
+  'editor.background': '#100D23',
+  'textCodeBlock.background': '#131341',
+  foreground: '#B4BAFF',
+  'sideBar.foreground': '#8B96FF',
+  descriptionForeground: '#9A99D0',
+  focusBorder: '#00FF9C',
+  errorForeground: '#FF3270',
+  'terminal.ansiBrightGreen': '#00FF9C',
+  'list.warningForeground': '#FF9100',
+  'editorBracketHighlight.foreground2': '#DA70D6',
+  'gitDecoration.addedResourceForeground': '#00FF6A',
+  'gitDecoration.deletedResourceForeground': '#FF3270',
+  'gitDecoration.modifiedResourceForeground': '#00B0FF',
+  'gitDecoration.submoduleResourceForeground': '#B4BAFF',
+  'gitDecoration.conflictingResourceForeground': '#FFFC58',
+}
+
 const themeFile = (changes: Record<string, string> = {}): string =>
-  JSON.stringify({ colors: { ...COLORS, ...changes } })
+  JSON.stringify({ name: 'Bulkhead Signal', colors: { ...COLORS, ...changes } })
 
 /** Stands in for the engine, and collects what the plugin asks of it. */
 function engine(on: On, read: () => string) {
@@ -59,6 +77,25 @@ test('a session starts in the colors of the theme file', async ($, on) => {
   expect(seen.paths[0]?.endsWith('/themes/bulkhead-signal-color-theme.json')).toBe(true)
   expect(seen.themes).toEqual([{ colors: claudeColors(themeFile()).theme }])
   expect(seen.toasts).toEqual([])
+})
+
+test('with the setting on umbra, a session starts in Umbra', { options: { theme: 'umbra' } }, async ($, on) => {
+  const umbra = JSON.stringify({ name: 'Bulkhead Umbra', colors: UMBRA })
+  const seen = engine(on, () => umbra)
+  await $.session.start(START)
+
+  expect(seen.paths[0]?.endsWith('/themes/bulkhead-umbra-color-theme.json')).toBe(true)
+  expect(seen.themes).toEqual([{ colors: claudeColors(umbra).theme }])
+  expect(seen.toasts).toEqual([])
+})
+
+test("when Umbra doesn't load, the message names it", { options: { theme: 'umbra' } }, async ($, on) => {
+  const seen = engine(on, () => {
+    throw Error('no such file')
+  })
+  await $.session.start(START)
+
+  expect(seen.toasts[0]?.startsWith("Bulkhead Umbra didn't load")).toBe(true)
 })
 
 test('a color changed in the theme file changes dark mode', () => {
@@ -97,7 +134,7 @@ test('with no theme file, the session starts in its own colors and says so', asy
 
 test('with a color missing, the session starts in its own colors and says which', async ($, on) => {
   const { focusBorder: _, ...rest } = COLORS
-  const seen = engine(on, () => JSON.stringify({ colors: rest }))
+  const seen = engine(on, () => JSON.stringify({ name: 'Bulkhead Signal', colors: rest }))
   await $.session.start(START)
 
   expect(seen.themes).toEqual([])
@@ -105,7 +142,7 @@ test('with a color missing, the session starts in its own colors and says which'
 })
 
 test("with colors the app won't paint, the session starts in its own colors and says so", async ($, on) => {
-  const seen = engine(on, () => themeFile({ 'editorWidget.background': '#2F343C' }))
+  const seen = engine(on, () => themeFile({ 'textCodeBlock.background': '#2F343C' }))
   await $.session.start(START)
 
   expect(seen.themes).toEqual([])

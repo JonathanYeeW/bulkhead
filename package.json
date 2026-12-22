@@ -1,8 +1,8 @@
 {
   "name": "bulkhead",
   "displayName": "Bulkhead",
-  "description": "Quiet dark themes with hairline borders and sparse, meaningful color. Palette from Blueprint's open-source colors.",
-  "version": "0.1.0",
+  "description": "Two dark themes: Signal, quiet charcoal with hairline borders, and Umbra, neon on dark purple.",
+  "version": "0.2.0",
   "publisher": "jonathanyee",
   "private": true,
   "license": "MIT",
@@ -22,6 +22,11 @@
         "label": "Bulkhead Signal",
         "uiTheme": "vs-dark",
         "path": "./themes/bulkhead-signal-color-theme.json"
+      },
+      {
+        "label": "Bulkhead Umbra",
+        "uiTheme": "vs-dark",
+        "path": "./themes/bulkhead-umbra-color-theme.json"
       }
     ]
   }

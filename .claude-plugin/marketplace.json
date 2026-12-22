@@ -6,7 +6,7 @@
     {
       "name": "bulkhead",
       "source": "./",
-      "description": "Bulkhead Signal's dark colors for Claude's desktop app"
+      "description": "Bulkhead's dark colors, Signal or Umbra, for Claude's desktop app"
     }
   ]
 }
