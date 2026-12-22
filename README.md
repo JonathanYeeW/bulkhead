@@ -19,12 +19,12 @@ Built for TypeScript, TSX, JSON, YAML and Markdown.
 
 - Keywords: purple
 - Functions, imports and control flow: blue
-- Object keys and types: green, with JSON and YAML keys in pink-violet
+- Object keys and types: green, with JSON and YAML keys in pink-violet, and keys inside a JSX attribute in blue
 - JSX tags: pink
 - Strings: sky blue
 - Numbers and parameters: yellow
 
-The scripts for Terminal, Obsidian, Linear and Slack use Signal. Add `--theme umbra` to any of them for Umbra, such as `./install-terminal.sh --theme umbra`. Where a step below names **Bulkhead Signal**, read **Bulkhead Umbra**.
+The scripts for Terminal, Obsidian, Linear and Slack use Signal. Add `--theme umbra` to any of them for Umbra, such as `./install-terminal.sh --theme umbra`, and where a step below names **Bulkhead Signal**, read **Bulkhead Umbra**.
 
 ## Get it
 
@@ -194,4 +194,4 @@ Bulkhead Umbra's main colors:
 
 ## License
 
-MIT, in `LICENSE`. Signal's palette comes from [Blueprint](https://github.com/palantir/blueprint), under the Apache License 2.0. Umbra's look follows the UMBRA theme in [Cyberpunk](https://github.com/prometheux-ar/cyberpunk) by Max SS. Its theme file is Bulkhead's own, not a copy. The two `make-colors` files are Anthropic's, and the MIT license doesn't cover them. `NOTICE` has the details.
+MIT, in `LICENSE`. Signal's palette comes from [Blueprint](https://github.com/palantir/blueprint), under the Apache License 2.0. Umbra's look and most of its colors come from the UMBRA theme in [Cyberpunk](https://github.com/prometheux-ar/cyberpunk) by Max SS. Its theme file is Bulkhead's own, not a copy. The two `make-colors` files are Anthropic's, and the MIT license doesn't cover them. `NOTICE` has the details.

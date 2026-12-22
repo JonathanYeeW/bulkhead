@@ -284,7 +284,7 @@
   "tokenColors": [
     {
       "name": "Plain source",
-      "scope": ["source", "meta.object-literal.key"],
+      "scope": ["source"],
       "settings": { "foreground": "#00FF9C" }
     },
     {
@@ -306,11 +306,6 @@
       "name": "Comments",
       "scope": ["comment", "punctuation.definition.comment", "comment.block.documentation"],
       "settings": { "foreground": "#6766B3", "fontStyle": "italic" }
-    },
-    {
-      "name": "JSDoc tags",
-      "scope": ["storage.type.class.jsdoc", "comment.block.documentation entity.name.type", "comment.block.documentation variable"],
-      "settings": { "foreground": "#9A99D0" }
     },
     {
       "name": "Punctuation",
@@ -354,7 +349,7 @@
     },
     {
       "name": "Numbers and constants",
-      "scope": ["constant.numeric", "constant.language", "constant.character", "support.constant"],
+      "scope": ["constant.numeric", "constant.language", "constant.character", "support.constant", "keyword.other"],
       "settings": { "foreground": "#FFFC58" }
     },
     {

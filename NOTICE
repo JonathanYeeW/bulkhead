@@ -6,9 +6,9 @@ Copyright Palantir Technologies, Inc., licensed under the Apache License,
 Version 2.0: https://www.apache.org/licenses/LICENSE-2.0. The colors are
 assigned to new roles here.
 
-Bulkhead Umbra's look follows the UMBRA theme in Cyberpunk by Max SS,
-https://github.com/prometheux-ar/cyberpunk. Its theme file is written for
-Bulkhead, not copied from that project.
+Bulkhead Umbra's look and most of its colors come from the UMBRA theme in
+Cyberpunk by Max SS, https://github.com/prometheux-ar/cyberpunk.
+Its theme file is written for Bulkhead, not copied from that project.
 
 claude/hooks/make-colors.js and claude/hooks/make-colors.d.ts are Anthropic's,
 copied unchanged from Claude Code's plugin-authoring skill. Bulkhead's MIT

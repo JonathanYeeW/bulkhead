@@ -24,8 +24,9 @@ export function claudeColors(themeText: string): { theme: ThemeColors; problems:
           'surface-0': color('editor.background'),
           'surface-1': color('textCodeBlock.background'),
           'surface-2': color('textCodeBlock.background'),
-          // The next gray up (#2F343C) puts some text under the app's contrast
-          // floor, and the app then ignores the whole theme.
+          // A lighter gray, such as Signal's #2F343C or Umbra's #2A2756, puts
+          // some text under the app's contrast floor, and the app then ignores
+          // the whole theme.
           'surface-3': color('textCodeBlock.background'),
           'text-primary': color('foreground'),
           'text-secondary': color('sideBar.foreground'),

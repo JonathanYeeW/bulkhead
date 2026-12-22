@@ -86,6 +86,7 @@ test('with the setting on umbra, a session starts in Umbra', { options: { theme:
 
   expect(seen.paths[0]?.endsWith('/themes/bulkhead-umbra-color-theme.json')).toBe(true)
   expect(seen.themes).toEqual([{ colors: claudeColors(umbra).theme }])
+  expect(seen.themes[0]?.colors?.label).toBe('Bulkhead Umbra')
   expect(seen.toasts).toEqual([])
 })
 

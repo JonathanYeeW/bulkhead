@@ -50,7 +50,8 @@
   --text-accent: {{textLink.foreground}};
   --text-accent-hover: {{textLink.activeForeground}};
 
-  /* One surface, split by hairlines. Only what floats is a step lighter. */
+  /* Signal is one surface, split by hairlines, and only what floats is a step
+     lighter. Umbra's sidebar, tab strip and popups have colors of their own. */
   --background-primary: {{editor.background}};
   --background-primary-alt: {{textCodeBlock.background}};
   --background-secondary: {{sideBar.background}};
