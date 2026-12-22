@@ -19,7 +19,7 @@ esac
 # accent, text on the accent. Linear works the text colors out itself and reads
 # only the two backgrounds and the accent.
 data="$(theme_colors \
-  editor.background editor.foreground \
+  editor.background foreground \
   sideBar.background sideBar.foreground \
   focusBorder button.foreground)"
 

@@ -4,7 +4,7 @@ import { makeColors } from './make-colors.js'
 
 /** Claude's colors from the VS Code theme's text. Throws if a color is missing. */
 export function claudeColors(themeText: string): { theme: ThemeColors; problems: string[] } {
-  const { colors } = JSON.parse(themeText) as { colors: Record<string, string> }
+  const { name, colors } = JSON.parse(themeText) as { name: string; colors: Record<string, string> }
 
   const color = (key: string): string => {
     const hex = colors[key]
@@ -17,17 +17,18 @@ export function claudeColors(themeText: string): { theme: ThemeColors; problems:
   }
 
   const { theme, problems } = makeColors({
-    label: 'Bulkhead Signal',
+    label: name,
     dark: {
       gray: {
         anchors: {
           'surface-0': color('editor.background'),
-          'surface-1': color('editorWidget.background'),
-          'surface-2': color('editorWidget.background'),
-          // The next gray up (#2F343C) puts some text under the app's contrast
-          // floor, and the app then ignores the whole theme.
-          'surface-3': color('editorWidget.background'),
-          'text-primary': color('editor.foreground'),
+          'surface-1': color('textCodeBlock.background'),
+          'surface-2': color('textCodeBlock.background'),
+          // A lighter gray, such as Signal's #2F343C or Umbra's #2A2756, puts
+          // some text under the app's contrast floor, and the app then ignores
+          // the whole theme.
+          'surface-3': color('textCodeBlock.background'),
+          'text-primary': color('foreground'),
           'text-secondary': color('sideBar.foreground'),
           'text-muted': color('descriptionForeground'),
         },

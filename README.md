@@ -1,18 +1,30 @@
 # Bulkhead
 
-Quiet dark themes for VS Code, Terminal.app, Claude's desktop app, Obsidian, Linear and Slack. The whole interface is one surface separated by 1px hairlines, and code is mostly soft gray, with color kept for things that carry meaning.
+Dark themes for VS Code, Terminal.app, Claude's desktop app, Obsidian, Linear and Slack.
 
 Built for TypeScript, TSX, JSON, YAML and Markdown.
 
 ## Themes
 
-- **Bulkhead Signal**, charcoal
-  - Keywords: indigo
-  - Functions: blue
-  - Types and JSX attributes: lilac
-  - JSX tags: pink-violet
-  - Strings: green
-  - Numbers and constants: orange
+**Bulkhead Signal** is quiet charcoal. The whole interface is one surface separated by 1px hairlines, and code is mostly soft gray, with color kept for things that carry meaning.
+
+- Keywords: indigo
+- Functions: blue
+- Types and JSX attributes: lilac
+- JSX tags: pink-violet
+- Strings: green
+- Numbers and constants: orange
+
+**Bulkhead Umbra** is neon on dark purple, after the UMBRA theme in Max SS's [Cyberpunk](https://github.com/prometheux-ar/cyberpunk). VS Code's popups and panels have neon green outlines. Text for reading is lavender in Obsidian, Claude and VS Code's Markdown, and Terminal's is green.
+
+- Keywords: purple
+- Functions, imports and control flow: blue
+- Object keys and types: green, with JSON and YAML keys in pink-violet, and keys inside a JSX attribute in blue
+- JSX tags: pink
+- Strings: sky blue
+- Numbers and parameters: yellow
+
+The scripts for Terminal, Obsidian, Linear and Slack use Signal. Add `--theme umbra` to any of them for Umbra, such as `./install-terminal.sh --theme umbra`, and where a step below names **Bulkhead Signal**, read **Bulkhead Umbra**.
 
 ## Get it
 
@@ -31,7 +43,7 @@ Keep the folder. You run the scripts from it again after an update.
 ./install.sh
 ```
 
-Run **Developer: Reload Window**, then pick **Bulkhead Signal** in the color theme list (Cmd+K Cmd+T).
+Run **Developer: Reload Window**, then pick **Bulkhead Signal** or **Bulkhead Umbra** in the color theme list (Cmd+K Cmd+T).
 
 The script builds a `.vsix` from the repository and installs it with `code --install-extension`. Don't link the folder into `~/.vscode/extensions` instead. VS Code only keeps extensions it installed itself, and marks a hand-placed one as removed on the next launch.
 
@@ -60,7 +72,13 @@ claude plugin marketplace add JonathanYeeW/bulkhead
 claude plugin install bulkhead@bulkhead
 ```
 
-Sessions you start after that have it.
+Sessions you start after that have Signal. For Umbra:
+
+```bash
+echo '{"theme": "umbra"}' | claude plugin configure bulkhead@bulkhead --values-stdin
+```
+
+The same command with `signal` goes back. Either one counts from the next session you start. To change the open ones too, find Bulkhead under Plugins in the desktop app's settings, and click **Update**.
 
 To change the colors yourself, add the marketplace from your clone instead, with `claude plugin marketplace add ./` in its folder. Claude then reads the colors from that folder, so keep it where it is.
 
@@ -117,7 +135,7 @@ Slack takes four colors: the navigation, the selected item, the presence dot and
 
 ## Update
 
-Run `git pull` in the folder first. Then, for each app you use:
+Run `git pull` in the folder first. Then, for each app you use, with `--theme umbra` on the Terminal, Obsidian, Linear and Slack scripts if you're on Umbra:
 
 - **VS Code:** run `./install.sh` again, then **Developer: Reload Window**.
 - **Terminal:** run `./install-terminal.sh` again.
@@ -130,7 +148,7 @@ Run `git pull` in the folder first. Then, for each app you use:
 Each theme is one VS Code color theme in `themes/`, and every app takes its colors from that file.
 
 - **Change one:** edit its file. Raise `version` in `package.json` and `.claude-plugin/plugin.json`, since an install of Claude's plugin from GitHub only updates when the version goes up.
-- **Add one:** copy a theme to `themes/bulkhead-<name>-color-theme.json`, set its `name`, and list it in `package.json`. Every script but `install.sh` then takes `--theme <name>`, and `install.sh` installs all of them. Claude's plugin uses Signal.
+- **Add one:** copy a theme to `themes/bulkhead-<name>-color-theme.json`, set its `name`, and list it in `package.json`. Every script but `install.sh` then takes `--theme <name>`, and `install.sh` installs all of them. For Claude's plugin, add the name to the `theme` setting in `.claude-plugin/plugin.json` and to `THEMES` in `claude/hooks/register.ts`.
 
 `obsidian/theme.css` says which color goes where in Obsidian. Claude's plugin is in `claude/`, and its `make-colors.js` and `make-colors.d.ts` are copied from Claude Code's `plugin-authoring` skill, so don't edit them. If an update to Claude leaves some colors wrong, copy them again.
 
@@ -156,6 +174,24 @@ Bulkhead Signal's main colors. The names are Blueprint's.
 | Numbers | Orange 5 | `#FBB360` |
 | Errors | Red 4 | `#E76A6E` |
 
+Bulkhead Umbra's main colors:
+
+| Role | Hex |
+|---|---|
+| Background | `#100D23` |
+| Sidebar | `#1E1D45` |
+| Tab strip and hairlines | `#372963` |
+| Popups and status bar | `#02200F` |
+| Text for reading | `#B4BAFF` |
+| Types, object keys in code, outlines | `#00FF9C` |
+| Comments | `#6766B3` |
+| Functions | `#00B0FF` |
+| Keywords | `#D57BFF` |
+| Strings | `#76C1FF` |
+| JSX tags | `#FF5680` |
+| Numbers | `#FFFC58` |
+| Errors | `#FF3270` |
+
 ## License
 
-MIT, in `LICENSE`. The palette comes from [Blueprint](https://github.com/palantir/blueprint), under the Apache License 2.0. The two `make-colors` files are Anthropic's, and the MIT license doesn't cover them. `NOTICE` has the details.
+MIT, in `LICENSE`. Signal's palette comes from [Blueprint](https://github.com/palantir/blueprint), under the Apache License 2.0. Umbra's look and most of its colors come from the UMBRA theme in [Cyberpunk](https://github.com/prometheux-ar/cyberpunk) by Max SS. Its theme file is Bulkhead's own, not a copy. The two `make-colors` files are Anthropic's, and the MIT license doesn't cover them. `NOTICE` has the details.

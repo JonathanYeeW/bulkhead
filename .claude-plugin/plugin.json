@@ -1,8 +1,17 @@
 {
   "name": "bulkhead",
-  "version": "0.1.0",
-  "description": "Bulkhead Signal's dark colors for Claude's desktop app",
+  "version": "0.2.0",
+  "description": "Bulkhead's dark colors, Signal or Umbra, for Claude's desktop app",
   "author": { "name": "Jonathan Yee" },
   "license": "MIT",
-  "hooks": "./claude/hooks/hooks.json"
+  "hooks": "./claude/hooks/hooks.json",
+  "userConfig": {
+    "theme": {
+      "type": "string",
+      "title": "Theme",
+      "description": "signal is charcoal, umbra is dark purple",
+      "options": ["signal", "umbra"],
+      "default": "signal"
+    }
+  }
 }
