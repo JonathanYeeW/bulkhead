@@ -78,7 +78,7 @@ Sessions you start after that have Signal. For Umbra:
 echo '{"theme": "umbra"}' | claude plugin configure bulkhead@bulkhead --values-stdin
 ```
 
-The same command with `signal` goes back. Either one counts from the next session you start.
+The same command with `signal` goes back. Either one counts from the next session you start. To change the open ones too, find Bulkhead under Plugins in the desktop app's settings, and click **Update**.
 
 To change the colors yourself, add the marketplace from your clone instead, with `claude plugin marketplace add ./` in its folder. Claude then reads the colors from that folder, so keep it where it is.
 
