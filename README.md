@@ -15,11 +15,11 @@ Built for TypeScript, TSX, JSON, YAML and Markdown.
 - Strings: green
 - Numbers and constants: orange
 
-**Bulkhead Umbra** is neon on dark purple, after the UMBRA theme in Max SS's [Cyberpunk](https://github.com/prometheux-ar/cyberpunk). Popups and panels have neon green outlines, and text for reading is lavender.
+**Bulkhead Umbra** is neon on dark purple, after the UMBRA theme in Max SS's [Cyberpunk](https://github.com/prometheux-ar/cyberpunk). VS Code's popups and panels have neon green outlines. Text for reading is lavender in Obsidian, Claude and VS Code's Markdown, and Terminal's is green.
 
 - Keywords: purple
 - Functions, imports and control flow: blue
-- Object keys and types: green
+- Object keys and types: green, with JSON and YAML keys in pink-violet
 - JSX tags: pink
 - Strings: sky blue
 - Numbers and parameters: yellow
@@ -135,7 +135,7 @@ Slack takes four colors: the navigation, the selected item, the presence dot and
 
 ## Update
 
-Run `git pull` in the folder first. Then, for each app you use:
+Run `git pull` in the folder first. Then, for each app you use, with `--theme umbra` on the Terminal, Obsidian, Linear and Slack scripts if you're on Umbra:
 
 - **VS Code:** run `./install.sh` again, then **Developer: Reload Window**.
 - **Terminal:** run `./install-terminal.sh` again.
@@ -183,7 +183,7 @@ Bulkhead Umbra's main colors:
 | Tab strip and hairlines | `#372963` |
 | Popups and status bar | `#02200F` |
 | Text for reading | `#B4BAFF` |
-| Object keys, types, outlines | `#00FF9C` |
+| Types, object keys in code, outlines | `#00FF9C` |
 | Comments | `#6766B3` |
 | Functions | `#00B0FF` |
 | Keywords | `#D57BFF` |
